@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -41,10 +42,8 @@ class SmokeApiTest extends ApiTestSupport {
     @Test
     @DisplayName("MG-28 / TS-002 /v3/api-docs bate com o cabeçalho e as rotas de minhagrana-openapi.yaml")
     void apiDocsBateComOContrato() throws Exception {
-        Path caminho = Path.of(System.getenv().getOrDefault("API_CONTRACT_PATH",
-                "../minhagrana-api/minhagrana-openapi.yaml"));
-        assumeTrue(Files.isRegularFile(caminho), () -> "Contrato não encontrado em " + caminho.toAbsolutePath()
-                + "; defina API_CONTRACT_PATH");
+        Path caminho = localizarContrato();
+        assumeTrue(caminho != null, "Contrato minhagrana-openapi.yaml não encontrado; defina API_CONTRACT_PATH");
         JsonNode contrato = new ObjectMapper(new YAMLFactory()).readTree(caminho.toFile());
 
         JsonNode gerado = expect(200, pages.documentacao.apiDocs()).json();
@@ -63,6 +62,22 @@ class SmokeApiTest extends ApiTestSupport {
             }
         });
         assertTrue(foraDoContrato.isEmpty(), () -> "Rotas fora do contrato: " + foraDoContrato);
+    }
+
+    /**
+     * API_CONTRACT_PATH, se definida; senão o minhagrana-api ao lado deste repositório ou no layout do Mac
+     * (~/Development/projetosDeTestes/minhagrana-testes e ~/Development/api/minhagrana-api).
+     */
+    private static Path localizarContrato() {
+        String definido = System.getenv("API_CONTRACT_PATH");
+        if (definido != null && !definido.isBlank()) {
+            return Path.of(definido);
+        }
+        return Stream.of("../minhagrana-api/minhagrana-openapi.yaml", "../../api/minhagrana-api/minhagrana-openapi.yaml")
+                .map(Path::of)
+                .filter(Files::isRegularFile)
+                .findFirst()
+                .orElse(null);
     }
 
     @Test
