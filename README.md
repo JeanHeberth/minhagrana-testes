@@ -6,11 +6,11 @@ recurso em `src/test/java/com/br/minhagrana/pages`.
 
 Requer Java 25 e a API no ar. Por padrão os testes usam a API local em `http://localhost:8089`, então
 rodam direto pela IDE ou com `./gradlew test`. Para outro ambiente, defina `API_BASE_URL` com a raiz da
-API, sem `/api/v1`:
+API, incluindo o context path quando houver. Os objetos de API acrescentam `/api/v1` às rotas de negócio.
 
 ```sh
 ./gradlew test
-API_BASE_URL=http://100.83.72.100:9999 ./gradlew test --tests '*SmokeApiTest'
+API_BASE_URL=http://100.83.72.100:9999/minhagrana-api ./gradlew test --tests '*SmokeApiTest'
 ```
 
 O TS-002 compara `/v3/api-docs` com o contrato `minhagrana-openapi.yaml` do minhagrana-api. Ele usa
