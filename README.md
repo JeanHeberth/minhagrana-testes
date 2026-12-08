@@ -27,3 +27,16 @@ funcionalidade existir.
 Os agentes (`.claude/agents`) e as skills (`.claude/skills`) vêm do kit
 [AgentesParaDesenvolvimento](https://github.com/JeanHeberth/AgentesParaDesenvolvimento)
 e não são versionados aqui, assim como o `.env`.
+
+### Smoke, autenticação e perfil
+
+```bash
+./gradlew test --tests '*SmokeApiTest' --tests '*AuthApiTest' --tests '*PerfilApiTest'
+```
+
+Use uma API de teste com banco descartável. As suítes criam contas sintéticas e as removem após os testes.
+Defina `API_CONTRACT_PATH` se o contrato do backend não estiver no caminho padrão.
+Para executar os cenários de expiração de MG-38 e MG-46, injete um JWT já expirado e assinado
+pela API alvo em `MG46_TOKEN_EXPIRADO`. Para consultar o MongoDB durante o teste de exclusão,
+defina `MG46_MONGO_URI` e `MG46_MONGO_DATABASE` com acesso de leitura ao banco da API de teste.
+O teste de consulta ao banco requer `mongosh` no PATH.
