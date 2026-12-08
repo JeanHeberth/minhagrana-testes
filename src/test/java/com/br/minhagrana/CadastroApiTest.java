@@ -83,11 +83,13 @@ class CadastroApiTest extends ApiTestSupport {
         var resposta = expect(400, pages.auth.cadastrar(corpo("Usuário QA", emailNovo(), senha)));
 
         assertProblem(resposta, 400, "dados-inválidos", "Dados inválidos", AuthPage.CADASTRO);
-        assertEquals(List.of("senha"), camposComErro(resposta).stream().distinct().toList(), "Somente o campo senha com erro");
+        // MG-95: um único item em erros[], sem repetir o campo senha.
+        assertEquals(List.of("senha"), camposComErro(resposta), "Um único erro, no campo senha");
     }
 
     static Stream<Arguments> senhasForaDaRn02() {
         return Stream.of(
+                Arguments.of("3 caracteres", "abc"),
                 Arguments.of("7 caracteres", "Abcdef1"),
                 Arguments.of("65 caracteres", "A1" + "b".repeat(63)),
                 Arguments.of("sem número", "SomenteLetras"),
