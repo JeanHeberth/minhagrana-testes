@@ -9,12 +9,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -53,6 +53,7 @@ class SmokeApiTest extends ApiTestSupport {
 
         // Design first: toda rota publicada pela API precisa existir no contrato.
         List<String> foraDoContrato = new ArrayList<>();
+        assertFalse(gerado.path("paths").isEmpty(), "O Swagger deve publicar rotas");
         gerado.path("paths").fieldNames().forEachRemaining(rota -> {
             String semPrefixo = rota.startsWith(ApiV1Page.PREFIXO) ? rota.substring(ApiV1Page.PREFIXO.length()) : rota;
             if (!contrato.path("paths").has(semPrefixo)) {
@@ -79,26 +80,26 @@ class SmokeApiTest extends ApiTestSupport {
     }
 
     @Test
-    @Disabled("BLOQUEADO: ainda não há endpoint de negócio com corpo (POST /contas chega na HU de contas)")
     @DisplayName("MG-28 / TS-003 payload inválido responde 400 em Problem Details com a lista de erros")
     void payloadInvalidoResponde400ProblemDetails() throws Exception {
-        var resposta = expect(400, pages.apiV1.postJson("/contas", "{\"nome\":\"\",\"saldoInicial\":-1}"));
-        assertProblem(resposta, 400, "dados-inválidos", "Dados inválidos", ApiV1Page.PREFIXO + "/contas");
+        var resposta = expect(400, pages.auth.cadastrar("{}"));
+        assertProblem(resposta, 400, "dados-inválidos", "Dados inválidos", ApiV1Page.PREFIXO + "/auth/cadastro");
         assertTrue(resposta.json().path("erros").isArray(), "Lista erros");
     }
 
     @Test
     @DisplayName("MG-28 / TS-004 rota inexistente responde 404 em Problem Details")
     void rotaInexistenteResponde404ProblemDetails() throws Exception {
-        var resposta = expect(404, pages.apiV1.get("/rota-que-nao-existe"));
-        assertProblem(resposta, 404, "não-encontrado", "Não encontrado", ApiV1Page.PREFIXO + "/rota-que-nao-existe");
+        try (var conta = ContaQa.criar(pages, "mg28")) {
+            var resposta = expect(404, pages.apiV1.getComBearer("/rota-que-nao-existe", conta.access()));
+            assertProblem(resposta, 404, "não-encontrado", "Não encontrado", ApiV1Page.PREFIXO + "/rota-que-nao-existe");
+        }
     }
 
     @Test
-    @Disabled("BLOQUEADO: autenticação JWT chega na HU-02")
     @DisplayName("MG-28 / TS-005 endpoint protegido sem token responde 401")
     void endpointProtegidoSemTokenResponde401() throws Exception {
-        var resposta = expect(401, pages.apiV1.get("/usuarios/me"));
+        var resposta = expect(401, pages.perfil.consultar(null));
         assertProblem(resposta, 401, "não-autenticado", "Não autenticado", ApiV1Page.PREFIXO + "/usuarios/me");
     }
 }

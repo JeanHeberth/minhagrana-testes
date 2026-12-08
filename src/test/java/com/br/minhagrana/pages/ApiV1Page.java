@@ -18,6 +18,11 @@ public final class ApiV1Page extends HttpPage {
         return send(request(PREFIXO + caminho, "application/json").GET().build());
     }
 
+    public ApiResponse getComBearer(String caminho, String token) throws Exception {
+        return send(request(PREFIXO + caminho, "application/json, application/problem+json")
+                .header("Authorization", "Bearer " + token).GET().build());
+    }
+
     public ApiResponse postJson(String caminho, String corpo) throws Exception {
         return send(request(PREFIXO + caminho, "application/json")
                 .header("Content-Type", "application/json")

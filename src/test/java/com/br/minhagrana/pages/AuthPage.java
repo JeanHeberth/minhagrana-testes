@@ -23,6 +23,14 @@ public final class AuthPage extends HttpPage {
         return postJson(LOGIN, corpoJson);
     }
 
+    public ApiResponse renovar(String corpo) throws Exception {
+        return postJson(BASE + "/refresh", corpo);
+    }
+
+    public ApiResponse sair(String corpo) throws Exception {
+        return postJson(BASE + "/logout", corpo);
+    }
+
     private ApiResponse postJson(String caminho, String corpo) throws Exception {
         return send(request(caminho, "application/json")
                 .header("Content-Type", "application/json")
