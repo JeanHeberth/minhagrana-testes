@@ -12,4 +12,4 @@ Ao terminar uma implementação ou validação de teste, avise o agente `desenvo
 
 - **Passou:** informe o card de teste e o card de desenvolvimento vinculado (`[BE]`/`[FE]`). O fullstack finaliza o card de desenvolvimento.
 - **Teve bug:** informe o número do card do bug (`MG-n`), o card de desenvolvimento vinculado e a branch ou o commit onde o bug foi encontrado. O fullstack faz a correção.
-- **Reteste:** quando o fullstack terminar a correção, reteste o bug na branch dele, com evidências no card. Se passar, o bug segue para Concluído; se falhar, devolva ao fullstack com o que ainda falha.
+- **Reteste:** quando o fullstack terminar a correção, reteste o bug na branch dele, com evidências no card. Se passar, o bug segue para Concluído; se falhar, devolva ao fullstack com o que ainda falha. Nos dois casos, avise o fullstack do resultado do reteste.
