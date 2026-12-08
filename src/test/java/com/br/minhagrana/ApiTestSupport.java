@@ -13,12 +13,19 @@ abstract class ApiTestSupport {
     /** API local do docker compose; API_BASE_URL aponta para outro ambiente. */
     static final String API_PADRAO = "http://localhost:8089";
     static final String BASE_URL = baseUrl();
+    /** Caminho de publicação da API (context path), como /minhagrana-api no hml; vazio na raiz. */
+    static final String CONTEXT_PATH = contextPath(BASE_URL);
 
     final ApiPages pages = new ApiPages(BASE_URL);
 
     private static String baseUrl() {
         String definida = System.getenv("API_BASE_URL");
         return definida == null || definida.isBlank() ? API_PADRAO : definida.strip();
+    }
+
+    private static String contextPath(String baseUrl) {
+        String caminho = java.net.URI.create(baseUrl).getPath();
+        return caminho == null ? "" : caminho.replaceAll("/+$", "");
     }
 
     static ApiResponse expect(int expected, ApiResponse response) {
@@ -38,6 +45,7 @@ abstract class ApiTestSupport {
         assertEquals(titulo, json.path("title").asText(), "Campo title");
         assertEquals(status, json.path("status").asInt(), "Campo status");
         assertTrue(!json.path("detail").asText().isBlank(), "Campo detail preenchido");
-        assertEquals(instancia, json.path("instance").asText(), "Campo instance");
+        // instance é o caminho real da requisição, com o context path do ambiente.
+        assertEquals(CONTEXT_PATH + instancia, json.path("instance").asText(), "Campo instance");
     }
 }
