@@ -10,7 +10,16 @@ abstract class ApiTestSupport {
     static final String PROBLEM_JSON = "application/problem+json";
     static final String ERROS = "https://minhagrana.dev/erros/";
 
-    final ApiPages pages = new ApiPages(System.getenv("API_BASE_URL"));
+    /** API local do docker compose; API_BASE_URL aponta para outro ambiente. */
+    static final String API_PADRAO = "http://localhost:8089";
+    static final String BASE_URL = baseUrl();
+
+    final ApiPages pages = new ApiPages(BASE_URL);
+
+    private static String baseUrl() {
+        String definida = System.getenv("API_BASE_URL");
+        return definida == null || definida.isBlank() ? API_PADRAO : definida.strip();
+    }
 
     static ApiResponse expect(int expected, ApiResponse response) {
         var request = response.response().request();
