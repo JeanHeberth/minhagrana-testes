@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -21,7 +20,6 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /** QA-BE-01 (MG-28): smoke test da API, valida o BE-01 (MG-27) da HU-01. */
 @Tag("smoke")
-@EnabledIfEnvironmentVariable(named = "API_BASE_URL", matches = "(?s).*\\S.*")
 class SmokeApiTest extends ApiTestSupport {
 
     @Test

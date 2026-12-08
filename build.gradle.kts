@@ -28,9 +28,7 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 
-    // Os testes batem numa API externa: sem API_BASE_URL eles são ignorados e o resultado não é reaproveitado.
-    val apiBaseUrl = providers.environmentVariable("API_BASE_URL")
-    inputs.property("apiConfigured", apiBaseUrl.map { true }.orElse(false))
-    outputs.upToDateWhen { !apiBaseUrl.isPresent }
-    outputs.doNotCacheIf("Os resultados dependem da API externa") { apiBaseUrl.isPresent }
+    // Os testes batem numa API externa (API_BASE_URL ou http://localhost:8089): sempre executam de novo.
+    outputs.upToDateWhen { false }
+    outputs.doNotCacheIf("Os resultados dependem da API externa") { true }
 }
