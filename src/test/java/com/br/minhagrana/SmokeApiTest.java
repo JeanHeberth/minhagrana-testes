@@ -65,7 +65,7 @@ class SmokeApiTest extends ApiTestSupport {
 
     /**
      * API_CONTRACT_PATH, se definida; senão o minhagrana-api ao lado deste repositório ou no layout do Mac
-     * (~/Development/projetosDeTestes/minhagrana-testes e ~/Development/api/minhagrana-api).
+     * (projetosDeTestes/minhagrana-testes-api e api/minhagrana-api sob a mesma pasta).
      */
     private static Path localizarContrato() {
         String definido = System.getenv("API_CONTRACT_PATH");
