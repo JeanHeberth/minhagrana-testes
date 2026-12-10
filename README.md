@@ -100,6 +100,18 @@ teste cria usuários sintéticos e os remove ao final. O cenário de token expir
 ./gradlew test --tests '*TransferenciasApiTest'
 ```
 
+### Parcelamento
+
+`ParcelamentoApiTest` (MG-117) automatiza os cenários TS-001 a TS-014 e OBR-01 a OBR-04 do MG-74 (`POST
+/lancamentos` com `parcelas`, `DELETE /lancamentos/{id}?escopo=`, `PUT` e `PATCH /pagar` de uma parcela), com o
+objeto `LancamentosPage` e a massa de `LancamentosFixture`, `ContasFixture` e `CategoriasFixture`. Cada teste cria
+usuários sintéticos e os remove ao final. O cenário de token expirado usa a variável `MG46_TOKEN_EXPIRADO`, como
+acima.
+
+```bash
+./gradlew test --tests '*ParcelamentoApiTest'
+```
+
 ### Smoke, autenticação e perfil
 
 ```bash
