@@ -76,6 +76,18 @@ remove ao final. O cenário de token expirado usa a variável `MG46_TOKEN_EXPIRA
 ./gradlew test --tests '*LancamentosListaApiTest'
 ```
 
+### Edição e exclusão de lançamento
+
+`LancamentosEdicaoApiTest` (MG-115) automatiza os cenários TS-001 a TS-012 e OBR-01 a OBR-03 do MG-66
+(`GET`, `PUT` e `DELETE /lancamentos/{id}`), com o objeto `LancamentosPage` e a massa de `LancamentosFixture` e
+`ContasFixture`. As transferências dos TS-007 e TS-012 são criadas por `POST /transferencias`, sem acesso ao banco.
+Os escopos de parcelas ficam com os cenários do MG-74. Cada teste cria usuários sintéticos e os remove ao final.
+O cenário de token expirado usa a variável `MG46_TOKEN_EXPIRADO`, como acima.
+
+```bash
+./gradlew test --tests '*LancamentosEdicaoApiTest'
+```
+
 ### Smoke, autenticação e perfil
 
 ```bash
