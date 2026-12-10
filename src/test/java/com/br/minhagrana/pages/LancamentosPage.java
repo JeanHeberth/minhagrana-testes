@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/** Recursos /lancamentos e /transferencias (HU-10 e HU-13); os testes usam criação, consulta, pagamento e transferência. */
+/** Recursos /lancamentos e /transferencias (HU-10 e HU-13); criação, consulta, edição, exclusão, pagamento e transferência. */
 public final class LancamentosPage extends HttpPage {
     private static final String LANCAMENTOS = ApiV1Page.PREFIXO + "/lancamentos";
     private static final String TRANSFERENCIAS = ApiV1Page.PREFIXO + "/transferencias";
@@ -43,6 +43,19 @@ public final class LancamentosPage extends HttpPage {
     /** PATCH /lancamentos/{id}/pagar; corpo nulo envia a requisição sem body. */
     public ApiResponse pagar(String token, String id, String corpo) throws Exception {
         return chamar("PATCH", LANCAMENTOS + "/" + id + "/pagar", token, corpo);
+    }
+
+    public ApiResponse editar(String token, String id, String corpo) throws Exception {
+        return chamar("PUT", LANCAMENTOS + "/" + id, token, corpo);
+    }
+
+    /** DELETE sem o parâmetro escopo. */
+    public ApiResponse excluir(String token, String id) throws Exception {
+        return chamar("DELETE", LANCAMENTOS + "/" + id, token, null);
+    }
+
+    public ApiResponse excluir(String token, String id, String escopo) throws Exception {
+        return chamar("DELETE", LANCAMENTOS + "/" + id + "?escopo=" + codificar(escopo), token, null);
     }
 
     public ApiResponse transferir(String token, String corpo) throws Exception {
