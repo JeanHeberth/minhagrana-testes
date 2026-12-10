@@ -40,13 +40,18 @@ final class ContasFixture {
 
     static ApiResponse lancar(ApiPages pages, String token, String contaId, String tipo, String valor, boolean pago)
             throws Exception {
+        return lancarNaCategoria(pages, token, contaId, categoria(pages, token, tipo), tipo, valor, pago);
+    }
+
+    static ApiResponse lancarNaCategoria(ApiPages pages, String token, String contaId, String categoriaId,
+            String tipo, String valor, boolean pago) throws Exception {
         var corpo = new LinkedHashMap<String, Object>();
         corpo.put("tipo", tipo);
         corpo.put("descricao", "Lançamento QA");
         corpo.put("valor", new BigDecimal(valor));
         corpo.put("data", DATA);
         corpo.put("contaId", contaId);
-        corpo.put("categoriaId", categoria(pages, token, tipo));
+        corpo.put("categoriaId", categoriaId);
         corpo.put("pago", pago);
         return pages.lancamentos.criar(token, json(corpo));
     }
