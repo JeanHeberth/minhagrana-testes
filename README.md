@@ -28,6 +28,17 @@ Os agentes (`.claude/agents`) e as skills (`.claude/skills`) vêm do kit
 [AgentesParaDesenvolvimento](https://github.com/JeanHeberth/AgentesParaDesenvolvimento)
 e não são versionados aqui, assim como o `.env`.
 
+### Contas
+
+`ContasApiTest` (MG-111) automatiza os cenários TS-001 a TS-006, OBR-01 e OBR-02 do MG-50, com os objetos
+`ContasPage`, `CategoriasPage` e `LancamentosPage` e a massa de `ContasFixture`. Cada teste cria usuários
+sintéticos e os remove ao final. O cenário de token expirado usa a variável `MG46_TOKEN_EXPIRADO`, descrita
+abaixo, e é ignorado quando ela não está definida.
+
+```bash
+./gradlew test --tests '*ContasApiTest'
+```
+
 ### Smoke, autenticação e perfil
 
 ```bash
