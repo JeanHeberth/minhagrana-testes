@@ -112,6 +112,23 @@ acima.
 ./gradlew test --tests '*ParcelamentoApiTest'
 ```
 
+### Recuperação de senha
+
+`RecuperacaoSenhaApiTest` (MG-118) automatiza os cenários TS-001 a TS-005 do MG-42 (`POST /auth/recuperar-senha` e
+`POST /auth/redefinir-senha`), com os objetos `AuthPage` e `MailpitPage`. Cada teste cria usuários sintéticos, apaga
+os e-mails que gerou e remove as contas ao final. Tokens e senhas não aparecem no relatório.
+
+Os cenários precisam do Mailpit que recebe os e-mails da API (`MAILPIT_URL`, padrão `http://localhost:8025`); sem
+ele, são ignorados com o motivo no relatório. Nunca aponte a API de teste para um SMTP real.
+
+O TS-004 de link com mais de 30 minutos envelhece o link do usuário sintético direto no banco, em vez de esperar.
+Ele só roda com `MG118_MONGO_URI` e `MG118_MONGO_DATABASE` (banco descartável da API de teste, com escrita) e com
+`mongosh` no PATH; sem elas, é ignorado.
+
+```bash
+./gradlew test --tests '*RecuperacaoSenhaApiTest'
+```
+
 ### Smoke, autenticação e perfil
 
 ```bash

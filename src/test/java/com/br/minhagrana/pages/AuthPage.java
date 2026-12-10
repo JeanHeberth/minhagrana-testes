@@ -3,7 +3,7 @@ package com.br.minhagrana.pages;
 import com.br.minhagrana.ApiResponse;
 import java.net.http.HttpRequest;
 
-/** Recurso /api/v1/auth: cadastro (HU-04) e login (HU-05). Rotas públicas, sem token. */
+/** Recurso /api/v1/auth: cadastro (HU-04), login (HU-05) e recuperação de senha (HU-06). Rotas públicas, sem token. */
 public final class AuthPage extends HttpPage {
     public static final String BASE = ApiV1Page.PREFIXO + "/auth";
     public static final String CADASTRO = BASE + "/cadastro";
@@ -25,6 +25,16 @@ public final class AuthPage extends HttpPage {
 
     public ApiResponse renovar(String corpo) throws Exception {
         return postJson(BASE + "/refresh", corpo);
+    }
+
+    /** POST /auth/recuperar-senha com o corpo JSON já montado pelo teste. */
+    public ApiResponse recuperarSenha(String corpo) throws Exception {
+        return postJson(BASE + "/recuperar-senha", corpo);
+    }
+
+    /** POST /auth/redefinir-senha com o corpo JSON já montado pelo teste. */
+    public ApiResponse redefinirSenha(String corpo) throws Exception {
+        return postJson(BASE + "/redefinir-senha", corpo);
     }
 
     public ApiResponse sair(String corpo) throws Exception {
