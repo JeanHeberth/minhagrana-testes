@@ -205,7 +205,7 @@ class LancamentosListaApiTest extends ApiTestSupport {
             massa.receita("40.00", data, "Receita pendente", false);
             massa.despesa("100.00", data, "Despesa paga", true);
             massa.despesa("25.50", data, "Despesa pendente", false);
-            expect(201, pages.lancamentos.transferir(massa.token(), ContaQa.json(Map.of(
+            expect(201, pages.transferencias.criar(massa.token(), ContaQa.json(Map.of(
                     "contaOrigemId", massa.contaId(), "contaDestinoId", destino,
                     "valor", new BigDecimal("500.00"), "data", data.toString()))));
 

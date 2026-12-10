@@ -6,10 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/** Recursos /lancamentos e /transferencias (HU-10 e HU-13); criação, consulta, edição, exclusão, pagamento e transferência. */
+/** Recurso /lancamentos (HU-10 a HU-12): criação, consulta, edição, exclusão e pagamento. */
 public final class LancamentosPage extends HttpPage {
     private static final String LANCAMENTOS = ApiV1Page.PREFIXO + "/lancamentos";
-    private static final String TRANSFERENCIAS = ApiV1Page.PREFIXO + "/transferencias";
 
     LancamentosPage(String baseUrl) {
         super(baseUrl);
@@ -56,9 +55,5 @@ public final class LancamentosPage extends HttpPage {
 
     public ApiResponse excluir(String token, String id, String escopo) throws Exception {
         return chamar("DELETE", LANCAMENTOS + "/" + id + "?escopo=" + codificar(escopo), token, null);
-    }
-
-    public ApiResponse transferir(String token, String corpo) throws Exception {
-        return chamar("POST", TRANSFERENCIAS, token, corpo);
     }
 }
