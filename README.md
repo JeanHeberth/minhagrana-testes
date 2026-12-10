@@ -43,6 +43,16 @@ abaixo, e é ignorado quando ela não está definida.
 ./gradlew test --tests '*ContasApiTest'
 ```
 
+### Categorias
+
+`CategoriasApiTest` (MG-112) automatiza os cenários TS-001 a TS-009 do MG-54, com o objeto `CategoriasPage` e a
+massa de `CategoriasFixture` (reaproveitável pelos testes de lançamentos). Cada teste cria usuários sintéticos e
+os remove ao final.
+
+```bash
+./gradlew test --tests '*CategoriasApiTest'
+```
+
 ### Smoke, autenticação e perfil
 
 ```bash
