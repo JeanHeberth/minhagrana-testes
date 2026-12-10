@@ -10,7 +10,7 @@ final class ContaQa implements AutoCloseable {
 
     private final ApiPages pages;
     final String email;
-    final String senha = "Qa1-" + UUID.randomUUID();
+    String senha = "Qa1-" + UUID.randomUUID();
 
     private ContaQa(ApiPages pages, String card) {
         this.pages = pages;
@@ -25,6 +25,11 @@ final class ContaQa implements AutoCloseable {
 
     ApiResponse login(String tentativa) throws Exception {
         return pages.auth.login(json(Map.of("email", email, "senha", tentativa)));
+    }
+
+    /** Mantém login e exclusão funcionando depois de uma redefinição de senha. */
+    void senhaAlterada(String nova) {
+        senha = nova;
     }
 
     String access() throws Exception {
