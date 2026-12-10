@@ -53,6 +53,18 @@ os remove ao final.
 ./gradlew test --tests '*CategoriasApiTest'
 ```
 
+### Criação de lançamento
+
+`LancamentosCriacaoApiTest` (MG-113) automatiza os cenários TS-001 a TS-011 e OBR-01 a OBR-03 do MG-58 (`POST
+/lancamentos` e `PATCH /lancamentos/{id}/pagar`), com o objeto `LancamentosPage` e a massa de `LancamentosFixture`.
+A parte do TS-011 que esperava 422 para parcelas 2 e 48 está `@Disabled`: o MG-73 passou a criar o parcelamento,
+testado pelos cenários do MG-74. Cada teste cria usuários sintéticos e os remove ao final. O cenário de token
+expirado usa a variável `MG46_TOKEN_EXPIRADO`, como acima.
+
+```bash
+./gradlew test --tests '*LancamentosCriacaoApiTest'
+```
+
 ### Smoke, autenticação e perfil
 
 ```bash
