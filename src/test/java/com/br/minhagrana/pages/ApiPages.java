@@ -7,6 +7,9 @@ public final class ApiPages {
     public final ApiV1Page apiV1;
     public final AuthPage auth;
     public final PerfilPage perfil;
+    public final ContasPage contas;
+    public final CategoriasPage categorias;
+    public final LancamentosPage lancamentos;
 
     public ApiPages(String baseUrl) {
         actuator = new ActuatorPage(baseUrl);
@@ -14,5 +17,8 @@ public final class ApiPages {
         apiV1 = new ApiV1Page(baseUrl);
         auth = new AuthPage(baseUrl);
         perfil = new PerfilPage(baseUrl);
+        contas = new ContasPage(baseUrl);
+        categorias = new CategoriasPage(baseUrl);
+        lancamentos = new LancamentosPage(baseUrl);
     }
 }
