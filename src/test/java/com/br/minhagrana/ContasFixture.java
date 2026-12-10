@@ -58,7 +58,7 @@ final class ContasFixture {
 
     static ApiResponse transferir(ApiPages pages, String token, String origemId, String destinoId, String valor)
             throws Exception {
-        return pages.lancamentos.transferir(token, json(Map.of("contaOrigemId", origemId,
+        return pages.transferencias.criar(token, json(Map.of("contaOrigemId", origemId,
                 "contaDestinoId", destinoId, "valor", new BigDecimal(valor), "data", DATA)));
     }
 

@@ -10,6 +10,7 @@ public final class ApiPages {
     public final ContasPage contas;
     public final CategoriasPage categorias;
     public final LancamentosPage lancamentos;
+    public final TransferenciasPage transferencias;
 
     public ApiPages(String baseUrl) {
         actuator = new ActuatorPage(baseUrl);
@@ -20,5 +21,6 @@ public final class ApiPages {
         contas = new ContasPage(baseUrl);
         categorias = new CategoriasPage(baseUrl);
         lancamentos = new LancamentosPage(baseUrl);
+        transferencias = new TransferenciasPage(baseUrl);
     }
 }
