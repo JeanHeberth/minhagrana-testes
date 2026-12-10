@@ -31,6 +31,21 @@ abstract class HttpPage {
                 .header("Accept", accept);
     }
 
+    /** Chamada JSON autenticada: sem token omite o Authorization; sem corpo não envia payload. */
+    ApiResponse chamar(String metodo, String rota, String token, String corpo) throws IOException, InterruptedException {
+        var requisicao = request(rota, "application/json, application/problem+json");
+        if (token != null) {
+            requisicao.header("Authorization", "Bearer " + token);
+        }
+        if (corpo == null) {
+            requisicao.method(metodo, HttpRequest.BodyPublishers.noBody());
+        } else {
+            requisicao.header("Content-Type", "application/json")
+                    .method(metodo, HttpRequest.BodyPublishers.ofString(corpo));
+        }
+        return send(requisicao.build());
+    }
+
     ApiResponse send(HttpRequest request) throws IOException, InterruptedException {
         return new ApiResponse(CLIENT.send(request, HttpResponse.BodyHandlers.ofString()));
     }

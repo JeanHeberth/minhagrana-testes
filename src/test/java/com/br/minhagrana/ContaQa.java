@@ -36,7 +36,7 @@ final class ContaQa implements AutoCloseable {
         expect(204, pages.perfil.excluir(access(), json(Map.of("senha", senha))));
     }
 
-    static String json(Map<String, String> dados) throws Exception {
+    static String json(Map<String, ?> dados) throws Exception {
         return ApiResponse.JSON.writeValueAsString(dados);
     }
 }
