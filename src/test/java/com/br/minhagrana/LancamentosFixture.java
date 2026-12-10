@@ -1,6 +1,7 @@
 package com.br.minhagrana;
 
 import com.br.minhagrana.pages.ApiPages;
+import com.fasterxml.jackson.databind.JsonNode;
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -22,6 +23,14 @@ final class LancamentosFixture {
         corpo.put("contaId", contaId);
         corpo.put("categoriaId", categoriaId);
         return corpo;
+    }
+
+    /** Cria o lançamento com descrição e situação próprias e devolve o recurso criado. */
+    static JsonNode criarLancamento(ApiPages pages, String token, Map<String, Object> corpo, String descricao,
+            boolean pago) throws Exception {
+        corpo.put("descricao", descricao);
+        corpo.put("pago", pago);
+        return expect(201, pages.lancamentos.criar(token, ContaQa.json(corpo))).json();
     }
 
     /** Total de lançamentos do usuário em qualquer data aceita pela RN14. */
