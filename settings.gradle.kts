@@ -1,1 +1,1 @@
-rootProject.name = "minhagrana-testes"
+rootProject.name = "minhagrana-testes-api"

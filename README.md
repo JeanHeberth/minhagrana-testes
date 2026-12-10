@@ -1,4 +1,7 @@
-# Testes caixa-preta do MinhaGrana
+# minhagrana-testes-api: testes caixa-preta do MinhaGrana
+
+Repositório: [JeanHeberth/minhagrana-testes-api](https://github.com/JeanHeberth/minhagrana-testes-api).
+Os testes web ficam no projeto [minha-grana-web-teste](https://github.com/JeanHeberth/minha-grana-web-teste).
 
 Testes de API (e, a partir da sprint 5, mobile) dos cards `[QA-API]`/`[QA-MOB]` do Jira (projeto MG),
 no mesmo padrão do apiTestadoCodex: JUnit 6, `java.net.http.HttpClient` e Jackson, com objetos por
@@ -14,8 +17,9 @@ API_BASE_URL=http://100.83.72.100:9999/minhagrana-api ./gradlew test --tests '*S
 ```
 
 O TS-002 compara `/v3/api-docs` com o contrato `minhagrana-openapi.yaml` do minhagrana-api. Ele usa
-`API_CONTRACT_PATH` quando definida; senão procura `../minhagrana-api/` e `../../api/minhagrana-api/`
-(layout do Mac: `~/Development/projetosDeTestes/minhagrana-testes` e `~/Development/api/minhagrana-api`).
+`API_CONTRACT_PATH` quando definida; senão procura `../minhagrana-api/` (repositórios lado a lado, como em
+`~/Development/projetoMinhaGrana/`) e `../../api/minhagrana-api/` (`projetosDeTestes/minhagrana-testes-api`
+e `api/minhagrana-api` sob a mesma pasta).
 Sem o contrato, o TS-002 de contrato é ignorado com o motivo no relatório.
 
 Os IDs dos cenários e as chaves do Jira aparecem nos nomes dos testes e no relatório em
